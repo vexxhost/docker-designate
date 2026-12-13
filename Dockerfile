@@ -1,14 +1,14 @@
 # SPDX-FileCopyrightText: © 2025 VEXXHOST, Inc.
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-FROM ghcr.io/vexxhost/openstack-venv-builder:2024.1@sha256:b1e3e9a16e79ea6932f176b23a63fceb8c116bf2b8bbee350257271d1f3bfde6 AS build
+FROM ghcr.io/vexxhost/openstack-venv-builder:2024.1@sha256:163856d97e19fb6939558fbc2d19a83d8b4fece603d6ed868ef89819460dcf5c AS build
 RUN --mount=type=bind,from=designate,source=/,target=/src/designate,readwrite <<EOF bash -xe
 uv pip install \
     --constraint /upper-constraints.txt \
         /src/designate
 EOF
 
-FROM ghcr.io/vexxhost/python-base:2024.1@sha256:4262758e69a5859f8687128307f94dd3f299e67a06ff3a2d1a2660f42ed35b06
+FROM ghcr.io/vexxhost/python-base:2024.1@sha256:10ecb23dc4c0d8c99c1593a7114a707b213ba3eb374c84e117ee845c91383348
 RUN \
     groupadd -g 42424 designate && \
     useradd -u 42424 -g 42424 -M -d /var/lib/designate -s /usr/sbin/nologin -c "Designate User" designate && \
